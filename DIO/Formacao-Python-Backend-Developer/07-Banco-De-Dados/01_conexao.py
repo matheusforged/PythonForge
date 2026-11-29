@@ -1,0 +1,45 @@
+import sqlite3
+from pathlib import Path
+
+ROOT_PATH = Path(__file__).parent
+
+conexao = sqlite3.connect(ROOT_PATH / "meu_banco.sqlite")
+cursor = conexao.cursor()
+
+def criar_tabela(conexao, cursor):
+    nome_tabela = input()
+    cursor.execute(
+        "CREATE TABLE ? (id INTEGER PRIMARY KEY AUTOINCREMENT, nome VARCHAR(100), email VARCHAR(150));", nome_tabela
+    )
+
+    conexao.commit()
+
+def inserir_registro(conexao, cursor, nome, email):
+    data = ("Giovana", "giovana@gmail.com")
+    cursor.execute(
+        "INSERT INTO clientes (nome, email) VALUES (?, ?);", data
+    )
+
+    conexao.commit()
+
+def atualizar_registro(conexao, cursor, nome, email, id):
+    data = (nome, email, id)
+    cursor.execute("UPDATE clientes SET nome=?, email=? WHERE id=?;", data)
+
+def excluir_registro(conexao, cursor, id):
+    data = (id,)
+    cursor.execute(
+        "DELETE FROM clientes WHERE id=?;", data
+    )
+    conexao.commit()
+
+# atualizar_registro(conexao, cursor, "Matheus Juliano", "matheus.juliano@gmail.com", 1)
+
+excluir_registro(conexao, cursor, 2)
+
+
+
+
+
+
+

@@ -33,11 +33,17 @@ def excluir_registro(conexao, cursor, id):
     )
     conexao.commit()
 
-# atualizar_registro(conexao, cursor, "Matheus Juliano", "matheus.juliano@gmail.com", 1)
+def inserir_muitos(conexao, cursor, dados):
+    cursor.executemany("INSERT INTO clientes (nome, email) VALUES (?, ?);", dados)
+    conexao.commit()
 
-excluir_registro(conexao, cursor, 2)
+dados = [
+    ("Giovana", "giovana@gmail.com"),
+    ("João Pedro", "joaopedro@outlook.com"),
+    ("Igor", "igor@yahoo.com.br"),
+]
 
-
+inserir_muitos(conexao, cursor, dados)
 
 
 
